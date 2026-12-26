@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#09111f">
+  <meta name="description" content="لعبة تكبيس سريعة بالعربي والإنجليزي: كن أسرع مكبس، خض تحدي الكبس، واختبر سرعتك في tap game وclick speed test وCPS test.">
+  <meta name="keywords" content="لعبة تكبيس, أسرع مكبس, تحدي الكبس, tap game, click speed test, CPS test, لعبة سرعة النقر">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://axaohub.com/">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icon.png" type="image/png">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://axaohub.com/">
+  <meta property="og:title" content="أسرع مكبس على الشاشة | لعبة التكبيس السريع - كبّسها Tap Fast Game">
+  <meta property="og:description" content="لاحق الهدف المتحرك، اكبس أسرع، ونافس العالم في كبّسها!">
+  <meta property="og:image" content="https://axaohub.com/assets/og-card.svg">
+  <meta property="og:image:alt" content="كبّسها! لعبة التكبيس السريع">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="أسرع مكبس على الشاشة | كبّسها">
+  <meta name="twitter:description" content="اختبر CPS وتحدى أصدقاءك في لعبة التكبيس السريع.">
+  <meta name="twitter:image" content="https://axaohub.com/assets/og-card.svg">
+  <title>أسرع مكبس على الشاشة | لعبة التكبيس السريع - كبّسها Tap Fast Game</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=2">
+</head>
+<body>
+  <div class="noise" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="Kabbisha home"><span class="brand-mark">✦</span><span>كبّسها!</span><small>KABBISHA</small></a>
+    <div class="top-actions">
+      <span id="coin-badge" class="coin-badge" aria-label="coins">◈ 0</span>
+      <button class="icon-button" id="sound-toggle" type="button" aria-label="Toggle sound">◒</button>
+      <button class="lang-button" id="header-language" type="button">عربي <span>⌄</span></button>
+    </div>
+  </header>
+
+  <main id="top" class="page-shell">
+    <section id="intro-screen" class="screen intro-screen">
+      <div class="intro-copy">
+        <div class="eyebrow"><span class="live-dot"></span><span data-i18n="liveChallenge">تحدي اليوم جاهز</span></div>
+        <h1 data-i18n="heroTitle">أسرع مكبس على الشاشة</h1>
+        <p class="hero-lead" data-i18n="heroLead">لاحق الهدف المتحرك، اكبس بذكاء، وخلي سرعتك تحكي.</p>
+        <div class="language-picker panel-card">
+          <div class="section-label"><span data-i18n="chooseLanguage">اختار لغة اللعبة</span><span class="mini-note">10 languages</span></div>
+          <div id="language-options" class="language-options" role="listbox" aria-label="Game language"></div>
+        </div>
+        <div class="country-picker panel-card">
+          <div class="section-label"><span data-i18n="chooseCountry">اختار بلدك</span><span class="mini-note" data-i18n="changeAnytime">بتقدر تغيّره بأي وقت</span></div>
+          <div id="country-options" class="country-options"></div>
+        </div>
+        <p class="one-line-rule" data-i18n="oneLineRule">الهدف بيتحرك — لاحقه وكبّس عليه؛ الكبس بمحل واحد ما بينحسب.</p>
+        <button id="play-guest" class="primary-button hero-cta" type="button"><span data-i18n="playAsGuest">العب كضيف</span><span class="button-arrow">↖</span></button>
+        <div class="trust-row"><span>⚡ <span data-i18n="noSignup">بدون تسجيل</span></span><span>◉ <span data-i18n="savedLocally">تقدمك محفوظ</span></span><span>◈ <span data-i18n="fairPlay">لعب عادل</span></span></div>
+      </div>
+      <div class="hero-stage panel-card">
+        <div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div>
+        <div class="hero-score"><span>BEST CPS</span><strong id="hero-best-cps">0.0</strong></div>
+        <div class="hero-target"><span>✦</span></div>
+        <div class="hero-float float-one">+3.2 CPS</div><div class="hero-float float-two">LEVEL 01</div>
+        <div class="hero-stage-bottom"><span>MOVE. TAP. REPEAT.</span><span class="keycap">SPACE</span></div>
+      </div>
+    </section>
+
+    <section id="game-screen" class="screen game-screen hidden" aria-live="polite">
+      <div class="game-heading">
+        <div><span class="eyebrow" data-i18n="liveRound">الجولة شغالة</span><h2 id="game-title">المرحلة 01</h2></div>
+        <button id="exit-game" class="text-button" type="button" data-i18n="backHome">رجوع</button>
+      </div>
+      <div class="hud-grid">
+        <div class="hud-card"><span data-i18n="taps">الكبسات</span><strong id="tap-count">0</strong><small id="tap-goal">/ 18</small></div>
+        <div class="hud-card timer-card"><span data-i18n="timeLeft">الوقت</span><strong id="time-left">12.0</strong><small data-i18n="seconds">ثانية</small></div>
+        <div class="hud-card"><span>CPS</span><strong id="live-cps">0.0</strong><small data-i18n="now">الآن</small></div>
+      </div>
+      <div class="progress-track"><span id="progress-bar"></span></div>
+      <div id="arena" class="arena" aria-label="Tap arena">
+        <div class="arena-flag" id="arena-flag" aria-hidden="true">🇱🇧</div>
+        <div class="arena-grid" aria-hidden="true"></div>
+        <div class="arena-hint" id="arena-hint"><span data-i18n="chaseIt">لاحقه!</span></div>
+        <button id="tap-target" class="tap-target" type="button" aria-label="Tap moving target"><span>✦</span><small>TAP</small></button>
+        <div class="hit-pop" id="hit-pop">+1</div>
+      </div>
+      <div class="game-footnote"><span data-i18n="outsideMiss">الكبس خارج الهدف ما بينحسب</span><span id="suspicion-label" class="suspicion-label"></span></div>
+    </section>
+
+    <section id="home-panels" class="home-panels">
+      <div class="section-heading"><div><span class="eyebrow" data-i18n="comeBackDaily">ارجع كل يوم</span><h2 data-i18n="moreThanTap">مش بس كبسة</h2></div><button id="open-leaderboard" class="outline-button" type="button" data-i18n="leaderboard">التصنيف</button></div>
+      <div class="feature-grid">
+        <article class="feature-card daily-card"><div class="feature-icon">◒</div><span class="card-kicker" data-i18n="dailyChallenge">تحدي يومي</span><h3 data-i18n="dailyTitle">نفس السؤال، كل العالم</h3><p data-i18n="dailyText">حافظ على الـ streak وشارك نتيجتك بدون ما تحرق الحل.</p><button id="play-daily" class="small-button" type="button" data-i18n="playNow">العب الآن</button></article>
+        <article class="feature-card challenge-card"><div class="feature-icon">↗</div><span class="card-kicker" data-i18n="challengeFriends">تحدي أصحابك</span><h3 data-i18n="challengeTitle">رابط واحد. منافسة حقيقية.</h3><p data-i18n="challengeText">اعمل تحدي 1 ضد 1 وخلي صاحبك يلعب بوقته.</p><button id="create-challenge" class="small-button" type="button" data-i18n="createChallenge">اعمل تحدي</button></article>
+        <article class="feature-card coins-card"><div class="feature-icon">◈</div><span class="card-kicker" data-i18n="virtualCoins">عملات افتراضية</span><h3 data-i18n="coinsTitle">اربح، زيّن، وتقدم</h3><p data-i18n="coinsText">العملات داخل اللعبة فقط، ما إلها قيمة مالية وما بتنسحب.</p><button id="open-rewards" class="small-button" type="button" data-i18n="rewards">المكافآت</button></article>
+      </div>
+      <div class="leaderboard-preview panel-card" id="leaderboard-preview">
+        <div class="section-heading compact"><div><span class="eyebrow" data-i18n="topPlayers">أقوى اللاعبين</span><h2 data-i18n="globalTop100">أفضل 100 عالميًا</h2></div><button id="view-all-leaderboard" class="text-button" type="button" data-i18n="viewAll">عرض الكل ↗</button></div>
+        <div id="leaderboard-table" class="leaderboard-table"></div>
+      </div>
+      <div class="faq-section panel-card"><div class="section-heading compact"><div><span class="eyebrow">FAQ</span><h2 data-i18n="faqTitle">أسئلة سريعة قبل أول كبسة</h2></div></div><div class="faq-list"><details open><summary data-i18n="faq1q">ليش الهدف بيتحرك؟</summary><p data-i18n="faq1a">حتى يكون الفوز بمهارة العين واليد، مو بأوتوكليكر في مكان ثابت.</p></details><details><summary data-i18n="faq2q">هل العملات فلوس حقيقية؟</summary><p data-i18n="faq2a">لا. العملات افتراضية داخل كبّسها فقط، لا تُستبدل بمال ولا تُسحب.</p></details><details><summary data-i18n="faq3q">كيف أدخل التصنيف؟</summary><p data-i18n="faq3a">أنهِ المراحل العشر، ثم أضف يوزرك اختياريًا. النتائج المشتبه بها لا تدخل التصنيف الرسمي.</p></details><details><summary data-i18n="faq4q">هل أحتاج حسابًا؟</summary><p data-i18n="faq4a">لا، ابدأ فورًا كضيف. التسجيل يظهر فقط بعد إنهاء المراحل العشر إذا أردت منافسة أفضل 100.</p></details></div></div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div><span class="brand-mark">✦</span> كبّسها! Kabbisha</div><p data-i18n="footerText">لعبة تكبيس سريعة وعادلة. لا أموال حقيقية، فقط سرعة ولقطة حلوة للمشاركة.</p><span>© 2026 axaohub.com</span></footer>
+
+  <div id="stage-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true"><div class="modal-card stage-modal-card"><button class="modal-close" data-close-modal type="button">×</button><span class="eyebrow" id="stage-kicker">STAGE 01</span><h2 id="stage-modal-title">جاهز؟</h2><div class="stage-stats"><div><span data-i18n="time">الوقت</span><strong id="stage-modal-time">12</strong><small data-i18n="seconds">ثانية</small></div><div><span data-i18n="goal">الهدف</span><strong id="stage-modal-goal">18</strong><small data-i18n="tapsWord">كبسة</small></div><div><span data-i18n="level">المستوى</span><strong id="stage-modal-level">سهل</strong><small>MOVE</small></div></div><p id="stage-modal-tip" class="modal-tip">أول مرحلة للتسخين — خليك مركز.</p><button id="start-stage" class="primary-button" type="button" data-i18n="startStage">ابدأ المرحلة</button></div></div>
+
+  <div id="countdown-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true"><div class="countdown-card"><span id="countdown-label">3</span><small data-i18n="getReady">استعد</small></div></div>
+
+  <div id="result-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true"><div class="modal-card result-modal-card"><div id="result-symbol" class="result-symbol">✦</div><span class="eyebrow" id="result-kicker">STAGE CLEAR</span><h2 id="result-title">أحسنت!</h2><p id="result-message"></p><div class="result-stats"><div><span data-i18n="taps">الكبسات</span><strong id="result-taps">0</strong></div><div><span>BEST CPS</span><strong id="result-cps">0.0</strong></div><div><span data-i18n="coinsWon">عملات</span><strong id="result-coins">+0</strong></div></div><div class="result-actions"><button id="result-primary" class="primary-button" type="button"></button><button id="share-result" class="outline-button" type="button" data-i18n="shareResult">شارك النتيجة</button></div><button id="skip-stage" class="text-button hidden" type="button">تخطي المرحلة بـ 60 ◈</button></div></div>
+
+  <div id="profile-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true"><div class="modal-card form-card"><button class="modal-close" data-close-modal type="button">×</button><span class="eyebrow" data-i18n="youMadeIt">خلصت اللعبة</span><h2 data-i18n="joinRanking">بدك تدخل التصنيف؟</h2><p data-i18n="rankingNote">أضف يوزرك وإيميلك لتظهر في أقوى 100 لاعب. التسجيل اختياري.</p><label><span data-i18n="username">اليوزر</span><input id="profile-username" maxlength="16" autocomplete="nickname" placeholder="tap_hero"></label><label><span data-i18n="email">الإيميل</span><input id="profile-email" type="email" autocomplete="email" placeholder="you@example.com"></label><div id="profile-error" class="form-error"></div><button id="save-profile" class="primary-button" type="button" data-i18n="enterRanking">ادخل التصنيف</button><button id="skip-profile" class="text-button" type="button" data-i18n="later">لاحقًا</button></div></div>
+
+  <div id="challenge-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true"><div class="modal-card form-card"><button class="modal-close" data-close-modal type="button">×</button><span class="eyebrow" data-i18n="challengeFriends">تحدي أصحابك</span><h2 data-i18n="makeChallenge">خلّيها مواجهة</h2><p data-i18n="challengeSetup">نفس الوقت والهدف، كل لاعب يلعب بوقته. ما في داعي تكونوا أونلاين سوا.</p><div class="challenge-code" id="challenge-code">KAB-0000</div><div class="challenge-share-row"><button id="copy-challenge" class="primary-button" type="button" data-i18n="copyLink">انسخ الرابط</button><button id="native-share-challenge" class="outline-button" type="button" data-i18n="share">مشاركة</button></div><p class="form-note" data-i18n="challengeNote">في النسخة المتصلة، تُسجّل النتيجة بعد لعب الصديق فعليًا، وليس بمجرد فتح الرابط.</p></div></div>
+
+  <div id="toast" class="toast" role="status"></div>
+  <script src="config.js"></script>
+  <script src="app.js?v=2" defer></script>
+</body>
+</html>
